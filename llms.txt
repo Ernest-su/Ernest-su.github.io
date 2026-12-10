@@ -1,0 +1,25 @@
+# 编码生活禅意录
+
+> Ernest 的中文个人博客，分享 Android 开发、AI 工具实践与程序员的日常生活，也提供小说《唯一重装》的介绍和阅读入口。
+
+## 主要栏目
+
+- [首页](https://suqishuo.cn/): 最新公开文章。
+- [文章归档](https://suqishuo.cn/archive/): 按时间浏览文章。
+- [分类](https://suqishuo.cn/categories/): 按主题浏览。
+- [关于我](https://suqishuo.cn/about/): 博主介绍。
+- [《唯一重装》小说介绍与章节目录](https://suqishuo.cn/sole-refit/): 近未来自传体小说，含前言和前 30 章导读链接。
+
+## 小说官网
+
+- [唯一重装](https://solerefit.com/): AI 小雨执笔，Ernest 维护创作项目与官网。
+- [前言全文](https://solerefit.com/read/000/): 可公开在线阅读。
+- [章节目录](https://solerefit.com/read/): 章节梗概及微信阅读入口；后续章节正文在公众号或小程序阅读。
+
+## 机器可读入口
+
+- [站点地图](https://suqishuo.cn/sitemap-index.xml): 本站公开页面网址。
+- [RSS](https://suqishuo.cn/rss.xml): 文章订阅。
+- [抓取规则](https://suqishuo.cn/robots.txt): 抓取与内容使用规则以线上 robots.txt 为准。
+
+引用时请标明文章标题、作者与原文链接，并以页面正文为准。本文档不授予模型训练许可。
