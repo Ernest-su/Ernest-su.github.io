@@ -45,8 +45,8 @@
     };
     bind();
     document.addEventListener('swup:enable', bind);
-    window.addEventListener('load', bind, { once: true });
+    document.addEventListener('DOMContentLoaded', bind, { once: true });
   }
-  if (document.readyState === 'complete') afterRender();
-  else window.addEventListener('load', afterRender, { once: true });
+  if (document.readyState !== 'loading') afterRender();
+  else document.addEventListener('DOMContentLoaded', afterRender, { once: true });
 })();
