@@ -33,7 +33,7 @@
     }
     window._hmt.push(['_trackPageview', path]);
   }
-  const afterRender = () => requestAnimationFrame(() => requestAnimationFrame(report));
+  const afterRender = () => setTimeout(report, 0);
   if (tag.dataset.mode === 'novel') window.addEventListener('hashchange', afterRender);
   else {
     let bound = false;
@@ -47,6 +47,6 @@
     document.addEventListener('swup:enable', bind);
     document.addEventListener('DOMContentLoaded', bind, { once: true });
   }
-  if (document.readyState !== 'loading') afterRender();
-  else document.addEventListener('DOMContentLoaded', afterRender, { once: true });
+  if (document.readyState !== 'loading') report();
+  else document.addEventListener('DOMContentLoaded', report, { once: true });
 })();
