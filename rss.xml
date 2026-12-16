@@ -1,4 +1,168 @@
-<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>编码生活禅意录</title><description>一个有趣的灵魂</description><link>https://suqishuo.cn/</link><templateTheme>Firefly</templateTheme><templateThemeVersion>6.13.6</templateThemeVersion><templateThemeUrl>https://github.com/CuteLeaf/Firefly</templateThemeUrl><lastBuildDate>2026年12月16日 08:43:54</lastBuildDate><item><title>AI 时代，你习惯了 AI 味吗？</title><link>https://suqishuo.cn/ai-era-writing-style/</link><guid isPermaLink="true">https://suqishuo.cn/ai-era-writing-style/</guid><description>一名程序员对 AI 味的观察：从表达套路、内容空洞到思想同质化，讨论如何判断 AI 辅助写作的价值，并保留自己的思考与责任。</description><pubDate>Tue, 15 Dec 2026 06:44:27 GMT</pubDate><content:encoded>&lt;p&gt;最近在网上读文章，经常能看到这样的评论：&lt;/p&gt;
+<?xml version="1.0" encoding="UTF-8"?><rss version="2.0" xmlns:content="http://purl.org/rss/1.0/modules/content/"><channel><title>编码生活禅意录</title><description>一个有趣的灵魂</description><link>https://suqishuo.cn/</link><templateTheme>Firefly</templateTheme><templateThemeVersion>6.13.6</templateThemeVersion><templateThemeUrl>https://github.com/CuteLeaf/Firefly</templateThemeUrl><lastBuildDate>2026年12月16日 09:03:46</lastBuildDate><item><title>帕累托的三个关键词：改进、最优与法则</title><link>https://suqishuo.cn/pareto-improvement-optimality-principle/</link><guid isPermaLink="true">https://suqishuo.cn/pareto-improvement-optimality-principle/</guid><description>从 DeepSeek 的帕累托改进、微信 AI 的帕累托最优，到人人皆知的二八定律，梳理帕累托三个关键词的含义、联系与边界。</description><pubDate>Wed, 16 Dec 2026 01:10:00 GMT</pubDate><content:encoded>&lt;p&gt;&lt;em&gt;从 DeepSeek、微信 AI，到我们常说的二八定律&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;最近 AI 圈的两次技术发布，不约而同地提到了一个经济学家的名字：帕累托。&lt;/p&gt;
+&lt;p&gt;12 月 14 日，DeepSeek 发布 V4.1-Flash-1214，在更新公告里专门介绍了“性能-耗时帕累托改进”。&lt;/p&gt;
+&lt;p&gt;微信视觉团队在开源新一代全模态嵌入模型 WeMM-Embedding-Omni 时，也提到了“效果-效率帕累托最优”。&lt;/p&gt;
+&lt;p&gt;帕累托改进、帕累托最优，这两个名词听起来可能有些陌生。但还有一个与帕累托有关的概念，我们在工作和生活中经常听到——&lt;strong&gt;帕累托法则，也就是常说的二八定律。&lt;/strong&gt;&lt;/p&gt;
+&lt;p&gt;这三个概念都得名于意大利经济学家维尔弗雷多·帕累托（Vilfredo Pareto，1848—1923），却各自关注着不同的问题：怎样实现无损改进，怎样判断优化是否触及边界，以及为什么少数因素往往贡献了大部分结果。&lt;/p&gt;
+&lt;p&gt;借着最近 AI 圈的技术动态，我们来认识一下帕累托的这三个关键词。&lt;/p&gt;
+&lt;section&gt;&lt;h2&gt;一、帕累托改进：DeepSeek 如何做到既要又要？&lt;a href=&quot;#一帕累托改进deepseek-如何做到既要又要&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;做软件开发的人，应该对各种性能取舍并不陌生。&lt;/p&gt;&lt;p&gt;画质越高，通常越耗电；程序跑得越快，可能需要更多内存；AI 模型思考得越充分，往往需要等待更长时间。&lt;/p&gt;&lt;p&gt;但这种取舍并不是永远无法打破的。&lt;/p&gt;&lt;p&gt;DeepSeek 在 12 月 14 日的公告中介绍，新版 V4.1 Flash 对工具调用等环节进行了优化。相比 10 月 17 日发布的版本，在总体输出长度相近的情况下，通过并行调用工具减少等待，缩短了完成任务的实际时间。官方还展示了编程和长程任务中性能与耗时之间的前沿改善。[1]&lt;/p&gt;&lt;p&gt;举个容易理解的例子。假设我们用 AI 完成同一类编程任务，有以下几个版本：&lt;/p&gt;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;模型版本（假设）&lt;/th&gt;&lt;th&gt;任务成功率&lt;/th&gt;&lt;th&gt;完成耗时&lt;/th&gt;&lt;th&gt;相对旧版 A 的变化&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;A（旧版）&lt;/td&gt;&lt;td&gt;70%&lt;/td&gt;&lt;td&gt;100 秒&lt;/td&gt;&lt;td&gt;基准&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;B&lt;/td&gt;&lt;td&gt;80%&lt;/td&gt;&lt;td&gt;100 秒&lt;/td&gt;&lt;td&gt;更准确，耗时不变&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;C&lt;/td&gt;&lt;td&gt;70%&lt;/td&gt;&lt;td&gt;60 秒&lt;/td&gt;&lt;td&gt;同样准确，更快&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;D&lt;/td&gt;&lt;td&gt;80%&lt;/td&gt;&lt;td&gt;60 秒&lt;/td&gt;&lt;td&gt;更准确，也更快&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;E&lt;/td&gt;&lt;td&gt;90%&lt;/td&gt;&lt;td&gt;150 秒&lt;/td&gt;&lt;td&gt;更准确，但更慢&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;&lt;em&gt;以上数字仅用于解释概念，并非 DeepSeek 的实测成绩。&lt;/em&gt;&lt;/p&gt;&lt;p&gt;B、C、D 相对于 A 都属于帕累托改进。因为至少有一项指标变好了，同时另一项没有变差。&lt;/p&gt;&lt;p&gt;E 虽然成功率更高，却付出了更多时间，所以不能称为相对于 A 的帕累托改进。它可能仍然值得使用，只是需要我们判断这部分性能提升值不值得额外的等待。&lt;/p&gt;&lt;p&gt;这就是帕累托改进（Pareto Improvement）的基本含义。在经济学中，它原本指的是：&lt;strong&gt;在不使任何人利益受损的前提下，让至少一个人的处境变好。&lt;/strong&gt;[3]&lt;/p&gt;&lt;p&gt;工程领域把不同人的利益换成了不同的优化目标，比如成功率、延迟、内存占用、功耗和费用。&lt;/p&gt;&lt;p&gt;当然，判断时必须先说清楚比较哪些指标。性能与耗时同时改善，并不自动意味着训练成本、显存占用、所有任务的表现也一起改善。&lt;/p&gt;&lt;p&gt;这也是我觉得这个术语比单纯说“模型变强了”更有信息量的地方：它告诉我们，新能力究竟是不是以另一个指标的退步为代价换来的。&lt;/p&gt;&lt;/section&gt;
+&lt;section&gt;&lt;h2&gt;二、帕累托最优：微信 AI 为什么要发布五种模型？&lt;a href=&quot;#二帕累托最优微信-ai-为什么要发布五种模型&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;不久前，微信视觉团队推出了新一代全模态嵌入模型 WeMM-Embedding-Omni。官方 GitHub 仓库记录的发布日为 12 月 8 日。[2]&lt;/p&gt;&lt;p&gt;所谓嵌入模型（Embedding Model），可以简单理解为一种把不同形式的信息转换成数字向量的模型。它不是主要负责生成文章或者聊天，而是帮助计算机判断不同内容之间是否相关。&lt;/p&gt;&lt;p&gt;例如，你记得视频里有人说过一句话，却忘记了视频标题；听过一段背景音乐，却不知道歌名；或者想用一段文字描述去寻找某张图片。统一的多模态表征，就能为这些跨模态搜索提供基础。&lt;/p&gt;&lt;p&gt;微信的新模型将文字、图片、文档、声音以及带声音的视频纳入统一表征体系，并提供了五种模型规模。官方仓库公布的 MMEB-v3 综合成绩如下：&lt;/p&gt;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;模型规模&lt;/th&gt;&lt;th&gt;架构&lt;/th&gt;&lt;th&gt;MMEB-v3 得分&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;0.9B&lt;/td&gt;&lt;td&gt;稠密模型&lt;/td&gt;&lt;td&gt;58.1&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;3B&lt;/td&gt;&lt;td&gt;稠密模型&lt;/td&gt;&lt;td&gt;61.8&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;5B&lt;/td&gt;&lt;td&gt;稠密模型&lt;/td&gt;&lt;td&gt;63.8&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;9B&lt;/td&gt;&lt;td&gt;稠密模型&lt;/td&gt;&lt;td&gt;64.7&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;35B-A3B&lt;/td&gt;&lt;td&gt;MoE 混合专家模型&lt;/td&gt;&lt;td&gt;65.4&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;&lt;em&gt;数据来自微信视觉团队官方 GitHub 仓库，为研发团队公布的基准评测结果。B 表示十亿参数；35B-A3B 总参数约 350 亿，每个 token 约激活 30 亿参数。&lt;/em&gt;&lt;/p&gt;&lt;p&gt;微信团队在发布介绍中称，这一系列模型在包含 190 项任务的 MMEB-v3 基准上刷新了效果与效率的帕累托最优。[2]&lt;/p&gt;&lt;p&gt;看到这里，有人可能会问：既然 35B-A3B 的得分最高，为什么还要发布其他四个版本？&lt;/p&gt;&lt;p&gt;因为实际使用中，模型的得分只是选择依据之一。&lt;/p&gt;&lt;p&gt;假如我要把模型部署到手机上，内存、耗电和响应速度可能比榜单上的几分差距重要得多。而在服务器上做海量内容检索时，吞吐量、检索质量和单位请求成本又会成为新的约束。&lt;/p&gt;&lt;p&gt;0.9B 模型不一定适合所有手机，35B-A3B 每次只激活约 3B 参数，也不意味着它只需要存放 3B 参数的权重。实际部署仍然要看硬件、量化方式、输入长度、运行框架以及内存需求。&lt;/p&gt;&lt;p&gt;所以，所谓最优，不一定是分数最高，而是&lt;strong&gt;在给定的可选方案里，找不到另一个在所有关注的指标上都不比它差、且至少有一项更好的方案。&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;这就叫帕累托最优（Pareto Optimality），也叫帕累托效率（Pareto Efficiency）。[3]&lt;/p&gt;&lt;/section&gt;
+&lt;section&gt;&lt;h2&gt;三、从帕累托改进到帕累托最优&lt;a href=&quot;#三从帕累托改进到帕累托最优&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;我们再回到前面那组假设的编程模型。&lt;/p&gt;&lt;p&gt;D 的成功率是 80%，耗时 60 秒。它比 A、B、C 至少有一项更好，而且没有其他指标退步。于是 A、B、C 都被 D 支配了。&lt;/p&gt;&lt;p&gt;但 D 和 E 就不一样。D 更快，E 更准确，两者各有优势，谁也无法在不牺牲另一项指标的情况下超越对方。&lt;/p&gt;&lt;p&gt;如果可选方案只有这五个，D 和 E 都是帕累托最优解。把这样的非支配解放在一起，就构成了帕累托前沿（Pareto Frontier）。&lt;/p&gt;&lt;p&gt;实际画图时，可以把横轴设为效率、纵轴设为效果，两者均越高越好。位于边界内侧的方案还有被全面超越的空间，边界上的方案则代表现有条件下不同的取舍。&lt;/p&gt;&lt;p&gt;一旦出现一个新模型，成功率达到 90%，耗时只有 60 秒，那么 D 和 E 就都可以被它超越，原来的前沿也就被刷新了。&lt;/p&gt;&lt;p&gt;因此，帕累托最优不是什么永远无法突破的技术天花板。它依赖于我们掌握的方案、设定的目标和当前技术条件。&lt;/p&gt;&lt;p&gt;微信团队所说的刷新前沿，也应当在其评测范围和效率衡量口径下理解。仅凭上面五个得分，无法独立证明所有型号在每一种真实部署环境中都处于帕累托前沿；还需要对应的效率数据和其他候选模型作为比较。&lt;/p&gt;&lt;section&gt;&lt;h3&gt;帕累托改进与帕累托最优，有什么异同？&lt;a href=&quot;#帕累托改进与帕累托最优有什么异同&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h3&gt;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;对比维度&lt;/th&gt;&lt;th&gt;帕累托改进&lt;/th&gt;&lt;th&gt;帕累托最优&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;英文名称&lt;/td&gt;&lt;td&gt;Pareto Improvement&lt;/td&gt;&lt;td&gt;Pareto Optimality / Efficiency&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;描述对象&lt;/td&gt;&lt;td&gt;从一个方案到另一个方案的变化&lt;/td&gt;&lt;td&gt;某个方案在可行集合中的状态&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;核心条件&lt;/td&gt;&lt;td&gt;至少一项变好，其他项不变差&lt;/td&gt;&lt;td&gt;不存在能对它实现帕累托改进的可行方案&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;回答的问题&lt;/td&gt;&lt;td&gt;这样改，有没有无损收益？&lt;/td&gt;&lt;td&gt;还有没有无损改善的空间？&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;是否可能有多个&lt;/td&gt;&lt;td&gt;可以有多种改进方向&lt;/td&gt;&lt;td&gt;可以有多个最优解&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;AI 中的例子&lt;/td&gt;&lt;td&gt;同样准确但更快，或同样快但更准确&lt;/td&gt;&lt;td&gt;在给定评测和约束下，无法被其他模型全面超越&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;共同基础&lt;/td&gt;&lt;td&gt;多目标比较，不以其他指标的退步换取优势&lt;/td&gt;&lt;td&gt;同样使用多目标比较与支配关系&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;一句话概括：&lt;strong&gt;帕累托改进描述的是两个方案之间的改善关系，帕累托最优描述的是一个方案在现有可行集合中无法再被如此改进的状态。&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;不过，最优也不等于公平。在一个只有两个人、十个苹果且双方都希望得到更多苹果的例子中，一个人拿走全部苹果，也可能是帕累托最优：如果想给另一个人一个，就得让第一个人少拿一个。这显然不能证明这种分配是公平的。&lt;/p&gt;&lt;/section&gt;&lt;/section&gt;
+&lt;section&gt;&lt;h2&gt;四、帕累托法则：我们常说的二八定律&lt;a href=&quot;#四帕累托法则我们常说的二八定律&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;前面两个概念讨论的是怎样比较和优化不同的目标。帕累托法则（Pareto Principle）则关注另一件事：结果在不同因素之间的分布。它还有一个更广为人知的名字——二八定律（80/20 Rule）。&lt;/p&gt;&lt;p&gt;帕累托在研究财富等资源的分布时，注意到了明显的不均衡现象。后来，质量管理专家约瑟夫·朱兰（Joseph M. Juran）将类似的集中现象引入质量管理，并以帕累托的名字命名这一原则。[4]&lt;/p&gt;&lt;p&gt;它通常被表述为：在许多情境下，少数原因贡献了大部分结果，比例常用 20% 和 80% 来概括。&lt;/p&gt;&lt;p&gt;在软件开发中，我们可能会遇到这样的情况：分析一百种线上错误，发现其中二十种贡献了八成的崩溃次数。修复这些问题，往往比平均投入精力处理所有问题更有效。&lt;/p&gt;&lt;p&gt;在日常使用 AI 时也类似。我们不妨统计一下自己平时使用的功能，或许会发现，搜索、写代码、总结资料等少数高频场景贡献了大部分实际价值。&lt;/p&gt;&lt;p&gt;但帕累托法则只是经验规律，不是自然界规定好的比例。真实数据可能是三七开，也可能是九一开，甚至没有明显的集中现象。二八也不能成为忽略低频需求的理由：有些低频故障涉及隐私、安全或数据丢失，出现一次就足以造成严重后果。&lt;/p&gt;&lt;p&gt;因此，真正值得借鉴的是识别关键少数的思路，而不是生搬硬套 80 和 20 这两个数字。&lt;/p&gt;&lt;/section&gt;
+&lt;section&gt;&lt;h2&gt;五、帕累托改进、帕累托最优与帕累托法则，究竟有什么联系？&lt;a href=&quot;#五帕累托改进帕累托最优与帕累托法则究竟有什么联系&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;假设我们正在优化一个 Android 应用。用户反馈启动慢，滑动列表还经常卡顿，老板则要求不能为了流畅度而大幅增加耗电。&lt;/p&gt;&lt;p&gt;首先，通过性能分析，发现大量卡顿集中在图片解码和列表布局两个环节。把精力优先投入这些高贡献问题，是帕累托法则提供的思路。&lt;/p&gt;&lt;p&gt;随后，通过缩小图片解码尺寸、优化缓存、减少不必要的布局计算，让应用变得更流畅，同时内存与功耗没有恶化。只要这些被关注的指标中至少一项改善、其余都不退步，这就是帕累托改进。&lt;/p&gt;&lt;p&gt;继续优化下去，可能出现两套不同的方案：一套响应更快但更耗电，另一套稍慢却更省电。如果在当前可行方案中，它们都无法被全面超越，那么它们就位于帕累托前沿上。&lt;/p&gt;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+&lt;table&gt;&lt;thead&gt;&lt;tr&gt;&lt;th&gt;概念&lt;/th&gt;&lt;th&gt;它关心的事情&lt;/th&gt;&lt;th&gt;在优化中的作用&lt;/th&gt;&lt;/tr&gt;&lt;/thead&gt;&lt;tbody&gt;&lt;tr&gt;&lt;td&gt;帕累托法则（二八定律）&lt;/td&gt;&lt;td&gt;收益或问题是否集中在少数因素上？&lt;/td&gt;&lt;td&gt;帮助选择优先投入的方向&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;帕累托改进&lt;/td&gt;&lt;td&gt;是否能够改善一些目标而不损害其他目标？&lt;/td&gt;&lt;td&gt;判断一次变更是否实现无损改善&lt;/td&gt;&lt;/tr&gt;&lt;tr&gt;&lt;td&gt;帕累托最优&lt;/td&gt;&lt;td&gt;是否还有方案能全面超越当前方案？&lt;/td&gt;&lt;td&gt;识别有效的取舍边界&lt;/td&gt;&lt;/tr&gt;&lt;/tbody&gt;&lt;/table&gt;&lt;p&gt;这就是三者之间最有价值的联系：先找到高收益的着力点，再尝试无损改善，最后识别哪些取舍无法在当前条件下同时消除。&lt;/p&gt;&lt;p&gt;但这只是把三种思路组合使用的一种方法，而不是数学上的推导关系。帕累托法则不能证明某个改进是帕累托改进，更不能保证找到帕累托最优；帕累托最优也不要求存在任何 80/20 分布。&lt;/p&gt;&lt;/section&gt;
+&lt;section&gt;&lt;h2&gt;六、帕累托给我们的启发&lt;a href=&quot;#六帕累托给我们的启发&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;从 DeepSeek 的帕累托改进，到微信 AI 的帕累托最优，再到我们熟悉的帕累托法则（二八定律），这个经济学家的名字已经跨越了经济学、质量管理和现代软件工程。&lt;/p&gt;&lt;p&gt;以前看 AI 模型发布，我可能会更关注谁的分数最高。现在觉得，值得关注的还有另一个问题：这个分数，是拿什么换来的？&lt;/p&gt;&lt;p&gt;如果一个模型变强了，却需要数倍的算力和等待时间，那是一种技术选择。如果一个模型在变强的同时还变快了，那可能意味着原本不得不接受的取舍被技术进步改变了。&lt;/p&gt;&lt;p&gt;工作和生活也是如此。时间有限，精力有限，很多时候我们不得不在多个目标之间做选择。但在接受取舍之前，不妨先看看，是否还有一些原本没有被发现的改善空间。&lt;/p&gt;&lt;p&gt;&lt;strong&gt;帕累托法则帮助我们找到值得优先投入的方向，帕累托改进帮助我们寻找不牺牲其他目标的进步，帕累托最优帮助我们认识现有条件下的取舍边界。&lt;/strong&gt;&lt;/p&gt;&lt;p&gt;当然，所谓无损改进，仅针对已经纳入比较的目标而言，并不意味着优化过程本身无需投入。&lt;/p&gt;&lt;p&gt;真正有意思的技术进步，或许就是不断把昨天不得不做的选择，变成今天可以兼得的事情。&lt;/p&gt;&lt;hr /&gt;&lt;/section&gt;
+&lt;section&gt;&lt;h2&gt;参考资料&lt;a href=&quot;#参考资料&quot;&gt;&lt;span&gt;#&lt;/span&gt;&lt;/a&gt;&lt;/h2&gt;&lt;ol&gt;
+&lt;li&gt;DeepSeek 官方：&lt;a href=&quot;https://api-docs.deepseek.com/zh-cn/news/news261214/&quot; target=&quot;_blank&quot;&gt;DeepSeek V4.1 Flash 进阶更新：自主执行，一步到位（2026-12-14）&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;微信视觉团队：&lt;a href=&quot;https://mp.weixin.qq.com/s/q350PmoFq4eMWbguOAz-3g&quot; target=&quot;_blank&quot;&gt;WeMM-Embedding-Omni 官方发布介绍&lt;/a&gt;；&lt;a href=&quot;https://github.com/Tencent/WeMM-Embedding/blob/main/README_zh.md&quot; target=&quot;_blank&quot;&gt;Tencent/WeMM-Embedding 官方 GitHub 中文文档&lt;/a&gt;。公众号链接未能直接读取，相关介绍依据所提供原文，模型数据与发布时间以官方仓库交叉核对。&lt;/li&gt;
+&lt;li&gt;CORE Econ：&lt;a href=&quot;https://books.core-econ.org/espp/book/text/03.html&quot; target=&quot;_blank&quot;&gt;Economy, Society, and Public Policy — Public policy for fairness and efficiency&lt;/a&gt;。&lt;/li&gt;
+&lt;li&gt;Juran Institute：&lt;a href=&quot;https://www.juran.com/blog/a-guide-to-the-pareto-principle-80-20-rule-pareto-analysis/&quot; target=&quot;_blank&quot;&gt;A Guide to the Pareto Principle (80/20 Rule)&lt;/a&gt;。&lt;/li&gt;
+&lt;/ol&gt;&lt;/section&gt;</content:encoded></item><item><title>AI 时代，你习惯了 AI 味吗？</title><link>https://suqishuo.cn/ai-era-writing-style/</link><guid isPermaLink="true">https://suqishuo.cn/ai-era-writing-style/</guid><description>一名程序员对 AI 味的观察：从表达套路、内容空洞到思想同质化，讨论如何判断 AI 辅助写作的价值，并保留自己的思考与责任。</description><pubDate>Tue, 15 Dec 2026 06:44:27 GMT</pubDate><content:encoded>&lt;p&gt;最近在网上读文章，经常能看到这样的评论：&lt;/p&gt;
 &lt;p&gt;“这文章一股 AI 味。”&lt;/p&gt;
 &lt;p&gt;有时候，甚至不需要读完一篇文章，只要看到几个破折号，几句“不是……而是……”，或者结尾来上一段整整齐齐的排比，评论区就已经开始鉴定作者的身份了。&lt;/p&gt;
 &lt;p&gt;作为一名程序员，我发现自己对这些所谓的 AI 味，似乎已经有些脱敏了。&lt;/p&gt;
